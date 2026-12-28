@@ -191,11 +191,12 @@ coding is paused until a Practice Bridge (Stages 1–3) is complete:
 - Docs: `ARCHITECTURE.md`, `DATABASE.md`, `API.md`, `DEVELOPMENT_PLAN.md`,
   `LEARNING_NOTES.md`, `LEARNING_MAP.md`, `PROGRESS.md`, `DECISIONS.md`
 
-**Git / GitHub:** local repository initialized on `main` (commits `5ba6cc8`,
-`316646c`, docs only). **No remote connected** — the repo accidentally created
-under `jaisurya-cobay/orqestra` is the wrong account and must be deleted; to be
-recreated under the personal account (`Jaisurya22`) after re-authenticating
-`gh`.
+**Git / GitHub:** local repository on `main`; remote `origin` =
+`https://Jaisurya22@github.com/Jaisurya22/orqestra.git` (public). This repo
+uses **repo-local credentials** (remote username `Jaisurya22` + local
+credential helper calling `gh auth token -u Jaisurya22`), so pushes use
+`Jaisurya22` while global `gh` active account stays `jaisurya-cobay`. The
+wrong-account repo `jaisurya-cobay/orqestra` was deleted.
 
 **Deliberately not done yet:**
 

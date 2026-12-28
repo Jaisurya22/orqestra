@@ -925,7 +925,10 @@ mastery that wasn't demonstrated.
 - **MERN learning repo:** `/Users/jaisurya/MERN` (`MEMORY.md`,
   `JS-RULES.md`, `dayN/dayN.md` — read-only source of truth for study
   progress)
-- **Orqestra repo (docs only):** `/Users/jaisurya/orqestra`
+- **Orqestra repo (docs only):** `/Users/jaisurya/orqestra` — GitHub:
+  `https://github.com/Jaisurya22/orqestra` (public, `main`; repo-only auth as
+  `Jaisurya22` via local credential helper, global `gh` active account remains
+  `jaisurya-cobay`)
 - **Deadline app (build here now):** `/Users/jaisurya/orqestra-bridge/`
   (`client/` React JS + Vite, `server/` Express JS + MongoDB/Mongoose)
 - **Deadline scope:** Orqestra Core Demo (single-user, plain JS, 3–4 days):

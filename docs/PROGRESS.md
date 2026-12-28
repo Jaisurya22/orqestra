@@ -7,11 +7,12 @@
 - **Last updated:** 2026-12-28
 - **Current phase:** **Deadline fast-track — 3–4 day Orqestra Core Demo (single-user, plain JS)**
 - **Current position:** Documentation foundation (M0) done. Local Git repo
-  initialized on `main` (commits `5ba6cc8`, `316646c`), **remote disconnected**
-  because `gh` was authenticated as the wrong account (`jaisurya-cobay`).
-  Pending: delete the wrong-account repo `jaisurya-cobay/orqestra` and push
-  under the correct personal account (`Jaisurya22`). No Orqestra code, no
-  dependencies yet. Deadline app will live **outside** this repo in
+  initialized on `main`, and **GitHub repo connected under `Jaisurya22`**:
+  `origin` = `https://Jaisurya22@github.com/Jaisurya22/orqestra.git` (public).
+  Repo-only auth is configured locally so this repo pushes as `Jaisurya22`
+  while the global active `gh` account stays `jaisurya-cobay` for work. The
+  earlier wrong-account repo `jaisurya-cobay/orqestra` was deleted. No Orqestra
+  code, no dependencies yet. Deadline app lives **outside** this repo in
   `/Users/jaisurya/orqestra-bridge/` (does not exist yet; ADR-012).
 - **Deadline mode (2026-12-28):** learner needs a working Orqestra-style app
   in **3–4 days**; tests, CI/CD, Docker and E2E are deferred. Learner asked to
@@ -92,7 +93,7 @@ by the learner's direct answers on 2026-12-28**:
 | `docs/LEARNING_NOTES.md` | ✅ | Learning baseline + journal |
 | `docs/DECISIONS.md` | ✅ | ADRs + open decisions |
 | Git repository initialized | ✅ | `main` branch, local repo in `/Users/jaisurya/orqestra` |
-| GitHub remote connected | ⬜ | Wrong account `jaisurya-cobay` used by mistake — repo to be deleted; remote removed; reconnect as `Jaisurya22` |
+| GitHub remote connected | ✅ | `origin` → `Jaisurya22/orqestra` (public, `main`); repo-local credential helper uses `Jaisurya22` account. Wrong-account repo deleted. |
 | First commit | ✅ | `5ba6cc8` — docs: initialize Orqestra documentation and deadline plan |
 | Approve setup | ✅ | Bridge-first plan adopted 2026-12-28; deadline fast-track ADR-012 |
 
@@ -144,7 +145,7 @@ by the learner's direct answers on 2026-12-28**:
 | Item | Status |
 | --- | --- |
 | Node.js | Installed on machine (v26.14.0 recorded in MERN `MEMORY.md` on 2026-12-08) |
-| Git repo in `/Users/jaisurya/orqestra` | Initialized locally on `main`; no remote (wrong-account remote removed; awaiting auth as `Jaisurya22`) |
+| Git repo in `/Users/jaisurya/orqestra` | On `main`; `origin` = `https://Jaisurya22@github.com/Jaisurya22/orqestra.git`; repo-local credential helper for `Jaisurya22` (global `gh` active account remains `jaisurya-cobay`) |
 | npm dependencies | None installed |
 | `client/package.json`, `server/package.json` | Do not exist |
 | `client/src`, `server/src` | Do not exist |
@@ -281,6 +282,20 @@ database strategy (M2), hosting provider (M13).
 - **Docs updated:** `docs/PROGRESS.md`, `AI_CONTEXT.md`, `README.md`.
 - **Level changes:** none. **Next action unchanged:** scaffold the React JS
   client and report the running page.
+
+### 2026-12-28 — GitHub connected under correct account `Jaisurya22` (repo-only auth)
+
+- **Learner did:** deleted wrong-account repo `jaisurya-cobay/orqestra`; added
+  `Jaisurya22` as a second `gh` account (both stored in keyring).
+- **Repo created:** `https://github.com/Jaisurya22/orqestra` (public, `main`),
+  docs pushed (`5ba6cc8`, `316646c`, `347bffc`).
+- **Repo-only auth:** remote URL includes username `Jaisurya22@github.com` and
+  repo-local `credential.https://github.com.helper` runs
+  `gh auth token -u Jaisurya22` — so this repo pushes as `Jaisurya22` while
+  global active `gh` account is switched back to `jaisurya-cobay` for work.
+- **Verified:** `git fetch origin` and `git push --dry-run` succeed while
+  `gh auth status` shows active = `jaisurya-cobay`.
+- **Next action unchanged:** scaffold the React JS client and report page.
 
 ---
 
