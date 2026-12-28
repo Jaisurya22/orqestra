@@ -191,25 +191,27 @@ coding is paused until a Practice Bridge (Stages 1–3) is complete:
 - Docs: `ARCHITECTURE.md`, `DATABASE.md`, `API.md`, `DEVELOPMENT_PLAN.md`,
   `LEARNING_NOTES.md`, `LEARNING_MAP.md`, `PROGRESS.md`, `DECISIONS.md`
 
+**Git / GitHub:** repository initialized on `main`, remote `origin` =
+`https://github.com/jaisurya-cobay/orqestra.git` (public), first commit
+`5ba6cc8` pushed 2026-12-28.
+
 **Deliberately not done yet:**
 
-- No Git repository initialized (learner will run `git init`).
-- No `package.json`, no dependencies installed.
-- No React app, no Express server, no TypeScript config.
+- No `package.json`, no dependencies installed (in this repo).
+- No React app, no Express server, no TypeScript config here yet.
 - No database connection, no Mongoose models, no schemas in code.
 - No authentication, no API endpoints.
 - No Docker, no Redis, no BullMQ, no Socket.IO, no CI configuration.
 
-**Current position:** Documentation foundation complete and bridge-first plan
-adopted (2026-12-28). **Practice Bridge Stage 1 is current** — Orqestra Task 1
-is on hold until Stages 1–3 are complete.
+**Current position:** Documentation foundation complete and GitHub connected.
+**Deadline fast-track is current (2026-12-28, ADR-012):** build a single-user
+Orqestra Core Demo in plain JS in `/Users/jaisurya/orqestra-bridge/` within
+3–4 days (tests/CI/Docker/E2E/TypeScript/orgs/RBAC deferred).
 
-**Next action:** learner builds the real releases practice app — create
-`/Users/jaisurya/orqestra-bridge/`, scaffold the React JS client in `client/`
-with Vite, run the dev server, and report the URL + visible page. Bridge
-practice code lives outside this repo (`/Users/jaisurya/orqestra-bridge/`)
-until Stage 4. After the bridge: initialize Git, commit the docs, then Task 1
-(`/api/v1/health`).
+**Next action:** learner creates `/Users/jaisurya/orqestra-bridge/`, scaffolds
+the React JS client in `client/` with Vite, runs the dev server, and reports
+the URL + visible page. After the deadline: TypeScript bridge and Orqestra
+Task 1 (`/api/v1/health`).
 
 ---
 

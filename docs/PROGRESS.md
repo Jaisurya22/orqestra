@@ -5,12 +5,12 @@
 > update it at the end. Never claim progress without evidence.
 
 - **Last updated:** 2026-12-28
-- **Current phase:** **Practice Bridge — Stage 1 (JS async + shaky topics + React JS practice)**
-- **Current position:** Documentation foundation (M0) done. Orqestra code is
-  **on hold** until Bridge Stages 1–3 are completed (plan adopted 2026-12-28:
-  `docs/DEVELOPMENT_PLAN.md` §2, ADR-011). No Git repo, no Orqestra code, no
-  dependencies yet. Bridge practice code will live **outside** this repo
-  (suggested `/Users/jaisurya/orqestra-bridge/`) until Stage 4.
+- **Current phase:** **Deadline fast-track — 3–4 day Orqestra Core Demo (single-user, plain JS)**
+- **Current position:** Documentation foundation (M0) done and **GitHub repo
+  connected**: `origin` = `https://github.com/jaisurya-cobay/orqestra.git`
+  (first commit `5ba6cc8` on `main`). No Orqestra code, no dependencies yet.
+  Deadline app will live **outside** this repo in
+  `/Users/jaisurya/orqestra-bridge/` (does not exist yet; ADR-012).
 - **Deadline mode (2026-12-28):** learner needs a working Orqestra-style app
   in **3–4 days**; tests, CI/CD, Docker and E2E are deferred. Learner asked to
   do **all core features, one feature at a time**, with AI guiding/explaining
@@ -41,8 +41,8 @@
   visibly — backend (request, command, status/response, log/DB state, failure
   case) and UI (route, action, visible before → after, Network tab), or state
   explicitly which side does not exist yet. See `AGENTS.md` §9.
-- **After the bridge (Stage 4):** Initialize Git and commit the docs → then
-  begin Task 1 (server skeleton with health endpoint) per
+- **After the deadline:** finish the Core Demo, then TypeScript bridge
+  (Stage 3) and Orqestra Task 1 (server skeleton with health endpoint) per
   `docs/DEVELOPMENT_PLAN.md` §8.
 
 ---
@@ -89,9 +89,10 @@ by the learner's direct answers on 2026-12-28**:
 | `docs/LEARNING_MAP.md` | ✅ | Topic-wise extraction of 30 day notes |
 | `docs/LEARNING_NOTES.md` | ✅ | Learning baseline + journal |
 | `docs/DECISIONS.md` | ✅ | ADRs + open decisions |
-| Git repository initialized | ⬜ | Stage 4 — after the practice bridge |
-| First commit | ⬜ | After `git init` (Stage 4) |
-| Approve setup | ✅ | Bridge-first plan adopted 2026-12-28 |
+| Git repository initialized | ✅ | `main` branch, local repo in `/Users/jaisurya/orqestra` |
+| GitHub remote connected | ✅ | `origin` → `https://github.com/jaisurya-cobay/orqestra.git` (public) |
+| First commit | ✅ | `5ba6cc8` — docs: initialize Orqestra documentation and deadline plan |
+| Approve setup | ✅ | Bridge-first plan adopted 2026-12-28; deadline fast-track ADR-012 |
 
 ---
 
@@ -141,7 +142,7 @@ by the learner's direct answers on 2026-12-28**:
 | Item | Status |
 | --- | --- |
 | Node.js | Installed on machine (v26.14.0 recorded in MERN `MEMORY.md` on 2026-12-08) |
-| Git repo in `/Users/jaisurya/orqestra` | Not initialized yet |
+| Git repo in `/Users/jaisurya/orqestra` | Initialized on `main`, pushed to `github.com/jaisurya-cobay/orqestra` |
 | npm dependencies | None installed |
 | `client/package.json`, `server/package.json` | Do not exist |
 | `client/src`, `server/src` | Do not exist |
@@ -260,6 +261,19 @@ database strategy (M2), hosting provider (M13).
 - **Next action unchanged:** scaffold React JS client with Vite in
   `/Users/jaisurya/orqestra-bridge/client/`, open the folder in VS Code, run it
   and report what shows.
+
+### 2026-12-28 — GitHub repo connected
+
+- **Checked:** `/Users/jaisurya/orqestra` had no Git repo; `gh` authenticated
+  as `jaisurya-cobay`; no `orqestra` repo existed on GitHub.
+- **Done:** `git init -b main`; local identity `Jai Surya
+  <jaisuriya2202@gmail.com>`; committed all docs (`5ba6cc8`); created public
+  repo `jaisurya-cobay/orqestra`; pushed `main` and set `origin`.
+- **Evidence:** `git remote -v` → `https://github.com/jaisurya-cobay/orqestra.git`;
+  `gh repo create ... --push` succeeded.
+- **Docs updated:** `docs/PROGRESS.md`, `AI_CONTEXT.md`, `README.md`.
+- **Level changes:** none. **Next action unchanged:** scaffold the React JS
+  client and report the running page.
 
 ---
 
