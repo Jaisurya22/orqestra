@@ -173,7 +173,8 @@
 ### ADR-011 — Practice bridge before Orqestra code (Stages 1–3)
 
 - **Date:** 2026-12-28
-- **Status:** Accepted
+- **Status:** Superseded by ADR-013 (learner chose to build the production app
+  directly; bridge/practice-app approach dropped)
 - **Context:** On 2026-12-28 the learner's real position was corrected:
   React has not been built yet (wants to learn by building), Node/Express/
   MongoDB tutorials were partly typed and partly watched (recognition-heavy),
@@ -210,7 +211,8 @@
 ### ADR-012 — 3–4 day deadline fast-track: Orqestra Core Demo (single-user)
 
 - **Date:** 2026-12-28
-- **Status:** Accepted (timeboxed)
+- **Status:** Superseded by ADR-013 (feature order/deadline kept, but built
+  directly in the production repo with the production TypeScript stack)
 - **Context:** Learner needs a working Orqestra-style app within 3–4 days.
   Tests, CI/CD, Docker and E2E are explicitly deferred. Learner asked to build
   all core features, one feature at a time, with AI supplying the remaining
@@ -237,6 +239,39 @@
 - **Alternatives considered:** Releases-only scope (learner wants more
   features); full Orqestra M1–M13 (not feasible in 3–4 days); AI-generates-
   everything with no instruction (rejected: learner could not explain/debug).
+
+### ADR-013 — Build the production Orqestra app directly (no bridge)
+
+- **Date:** 2026-12-28
+- **Status:** Accepted
+- **Context:** Learner previously agreed to build a plain-JS practice/Core Demo
+  in `/Users/jaisurya/orqestra-bridge/` first. He then made clear: "i want to
+  develop the production app i said" — he wants the real Orqestra codebase in
+  `/Users/jaisurya/orqestra`, not a separate practice app.
+- **Decision:** Drop the bridge folder and plain-JS prototype. Build directly
+  in the production repo `/Users/jaisurya/orqestra` using the fixed stack:
+  - `client/`: React + **TypeScript** + Vite
+  - `server/`: Node + **TypeScript** + Express
+  - MongoDB + Mongoose
+  Start with M1 Task 1 (server skeleton: `package.json`, `tsconfig.json`,
+  `.env.example`, `src/app.ts` with `GET /api/v1/health`, `src/server.ts`).
+  Then follow the deadline feature order (Releases → Services & environments
+  → Approvals → Deployments → Incidents → login/audit/notifications/metrics)
+  inside the production structure, learning TypeScript/React/Express/Mongo
+  just-in-time.
+- **Why:** This is what the learner explicitly wants; one real codebase, no
+  throwaway code to redo. Keeps the modular-monolith architecture and
+  TypeScript-from-first-line rule (ADR-002).
+- **Consequences:** We must teach TypeScript basics just-in-time from the first
+  server file (one concept at a time); no bridge app is created. Deadline
+  3–4 days still applies to a **working production-structured core slice**;
+  tests/CI/CD/Docker/E2E remain deferred per learner, and not every Orqestra
+  feature will be production-complete in 3–4 days — anything unfinished is
+  listed honestly. `docs/DEVELOPMENT_PLAN.md` and `CHATGPT_PROJECT_CONTEXT.md`
+  updated to reflect production-direct work.
+- **Alternatives considered:** Plain-JS bridge first (learner rejected);
+  generate full production app with AI in one go (rejected: learner could not
+  explain/debug; violates learning rules).
 
 ---
 

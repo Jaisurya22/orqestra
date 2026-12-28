@@ -172,10 +172,11 @@ taught, prediction not yet answered; `this` and call/apply/bind shown but
 unverified. Only a few array methods (`map`, `filter`, `find`, `some`,
 `filter().reduce()` chaining) are verified at L2. **Async JS not yet
 practised; React not yet built; Node/Express/MongoDB tutorials partly typed
-and partly watched (recognition only); TypeScript new.** Therefore Orqestra
-coding is paused until a Practice Bridge (Stages 1–3) is complete:
-`docs/DEVELOPMENT_PLAN.md` §2, ADR-011. See `docs/LEARNING_MAP.md` and
-`docs/LEARNING_NOTES.md`.
+and partly watched (recognition only); TypeScript new.** Per ADR-013 the
+learner chose to build the **production app directly** in `/Users/jaisurya/orqestra`
+with the fixed TypeScript stack (no bridge/practice app); TypeScript, React,
+Express and Mongoose are taught just-in-time in real files. See
+`docs/LEARNING_MAP.md` and `docs/LEARNING_NOTES.md`.
 
 ---
 
@@ -207,14 +208,15 @@ wrong-account repo `jaisurya-cobay/orqestra` was deleted.
 - No Docker, no Redis, no BullMQ, no Socket.IO, no CI configuration.
 
 **Current position:** Documentation foundation complete and GitHub connected.
-**Deadline fast-track is current (2026-12-28, ADR-012):** build a single-user
-Orqestra Core Demo in plain JS in `/Users/jaisurya/orqestra-bridge/` within
-3–4 days (tests/CI/Docker/E2E/TypeScript/orgs/RBAC deferred).
+**Production build directly in `/Users/jaisurya/orqestra` (2026-12-28,
+ADR-013):** current task is **M1 Task 1 — server skeleton** (`server/`,
+Node + TypeScript + Express, `GET /api/v1/health`). Deadline: a working
+production-structured core slice in 3–4 days; tests/CI/Docker/E2E/orgs/RBAC
+deferred by the learner.
 
-**Next action:** learner creates `/Users/jaisurya/orqestra-bridge/`, scaffolds
-the React JS client in `client/` with Vite, runs the dev server, and reports
-the URL + visible page. After the deadline: TypeScript bridge and Orqestra
-Task 1 (`/api/v1/health`).
+**Next action:** in `/Users/jaisurya/orqestra/server`, create `package.json`
+and install `express` plus dev deps `typescript`, `tsx`, `@types/express`,
+`@types/node`; report the output.
 
 ---
 

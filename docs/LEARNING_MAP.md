@@ -36,7 +36,7 @@
 - **Not yet practised:** async JS (Day 7 — event loop, promises,
   `async`/`await`, `fetch`); DOM (Day 6).
 - **Learner's self-report (2026-12-28, not in MERN notes yet):**
-  - **React (plain JS):** not built yet — wants to learn by building.
+  - **React:** not built yet — wants to learn by building (React + TypeScript).
   - **Node/Express/MongoDB tutorials:** typed along with some parts, watched
     others → recognition-heavy, no verified L2 yet.
   - **TypeScript:** not learned yet.

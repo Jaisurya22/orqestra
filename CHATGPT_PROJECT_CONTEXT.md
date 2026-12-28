@@ -4,9 +4,9 @@
 > the start of a new chat) and say: _"Use this as the context for Orqestra.
 > Teach me following these rules."_ It is self-contained.
 >
-> **Freshness:** Written 2026-12-28, **updated 2026-12-28 for the 3–4 day
-> deadline fast-track (Orqestra Core Demo, single-user, plain JS in
-> `/Users/jaisurya/orqestra-bridge/`)**. The canonical live status is in
+> **Freshness:** Written 2026-12-28, **updated 2026-12-28 — production build
+> starts directly in `/Users/jaisurya/orqestra` with the fixed TypeScript stack
+> (ADR-013; no separate bridge/practice app)**. The canonical live status is in
 > `docs/PROGRESS.md` in the Orqestra repo; when the two disagree, the repo
 > wins. Update this file when a major milestone finishes.
 
@@ -26,11 +26,14 @@ JWT for authentication later, with Redis/BullMQ, Socket.IO, Docker and CI
 added only when a real need appears. Architecture: **modular monolith** — not
 microservices.
 
-**Deadline exception (2026-12-28, ADR-012):** for the next 3–4 days I am
-building a **single-user Orqestra Core Demo** in **plain JavaScript** (React JS
-+ Vite client, Express JS + MongoDB/Mongoose server) at
-`/Users/jaisurya/orqestra-bridge/` — no TypeScript, tests, Docker, CI/CD,
-organizations or RBAC yet. Full production plan resumes after the deadline.
+**Current direction (2026-12-28, ADR-013):** I explicitly chose to **build the
+production Orqestra app directly** in `/Users/jaisurya/orqestra` — no separate
+bridge/practice app. Fixed stack from the first line of code: React +
+TypeScript + Vite (`client/`), Node + TypeScript + Express (`server/`), MongoDB
++ Mongoose. For the 3–4 day deadline we aim for a **working
+production-structured core slice**; tests, CI/CD, Docker, E2E and
+organizations/RBAC are deferred for now, and TypeScript/React/Express/Mongo are
+taught just-in-time in the real files.
 
 ---
 
@@ -60,26 +63,36 @@ below.**
 
 ### Self-report summary (2026-12-28)
 
-- **React (plain JS):** not built yet — wants to learn by building.
+- **React:** not built yet — wants to learn by building (React + TypeScript).
 - **Node.js/Express/MongoDB tutorials:** typed along with some parts, watched
-  others → recognition-heavy, **not verified skill**.
-- **TypeScript:** new, not learned yet (deferred until after the deadline).
+  others → recognition-heavy, **not verified skill** (taught just-in-time now).
+- **TypeScript:** new, not learned yet — taught just-in-time from Task 1.
 - **JS async** (event loop, promises, `async/await`, `fetch`): not practised.
 
-### Deadline mode (2026-12-28, ADR-012 — current)
+### Deadline mode (2026-12-28, ADR-013 — current)
 
-I need a **working Orqestra-style app in 3–4 days**. For this deadline:
-- **Tests, CI/CD, Docker, E2E, TypeScript, organizations/RBAC** are deferred.
-- Build a **single-user Orqestra Core Demo** in plain JavaScript at
-  `/Users/jaisurya/orqestra-bridge/` (React JS + Vite client, Express JS +
-  MongoDB/Mongoose server).
-- **Feature-by-feature with AI guidance:** for each feature the AI explains
-  why + the flow → I write/type the first piece → I run, break and fix →
-  AI supplies the remaining code with **line-by-line explanation** so I
-  understand how it works inside. One feature at a time; no dumping the whole
-  app in one message.
+I need a **working production-structured Orqestra core slice in 3–4 days**.
+For this deadline:
+- **Production stack from the first line:** React + TypeScript + Vite
+  (`client/`), Node + TypeScript + Express (`server/`), MongoDB + Mongoose —
+  built directly in `/Users/jaisurya/orqestra` (no bridge folder, no plain-JS
+  prototype).
+- **Deferred for now:** tests, CI/CD, Docker, E2E, organizations/RBAC,
+  multi-tenancy, background jobs, real-time, live integrations.
+- **Current task:** M1 Task 1 — server skeleton in `server/` (`package.json`,
+  `tsconfig.json`, `.env.example`, `src/app.ts` with `GET /api/v1/health`,
+  `src/server.ts`). Then feature order: Releases → Services & environments →
+  Approvals → Deployments → Incidents → minimal login/audit/notifications/
+  metrics → GitHub/Slack stub.
+- **Feature-by-feature with AI guidance:** for each feature/step the AI
+  explains why + the flow → I write/type the first piece → I run, break and fix
+  → AI supplies the remaining code with **line-by-line explanation** so I
+  understand how it works inside. One feature/step at a time; no dumping the
+  whole app in one message.
+- **TypeScript, React, async JS, Express, MongoDB/Mongoose** are taught
+  just-in-time (one concept at a time) inside the real files.
 - **No warm-up scripts or separate drills.** I learn inside the app code in
-  **VS Code only**. The app workspace has no standalone practice files.
+  **VS Code only**. The workspace has no standalone practice files.
 
 ### What this means for you
 
@@ -267,13 +280,10 @@ my "yes I get it". If I later show a gap, lower the level and tell me why.
 - **With it:** The editor underlines mistakes as I type, autocompletes field
   names, and documents what each function expects and returns. Bugs move from
   "found by a user" to "found before running".
-- **When:** Long-term for Orqestra (from the first line of server and client
-  code). **Deadline note (ADR-012):** the 3–4 day Core Demo in
-  `/Users/jaisurya/orqestra-bridge/` is written in **plain JavaScript** first
-  so one unfamiliar thing (React/Express/MongoDB) is learned at a time;
-  TypeScript comes back after the deadline via the Stage 3 conversion of the
-  bridge files. I have not used TS yet, so teach syntax slowly (basic types,
-  interfaces, function parameter/return types first).
+- **When:** From the first line of real code (ADR-013 — production app built
+  directly in `/Users/jaisurya/orqestra`). I have not used TS yet, so teach
+  syntax slowly and just-in-time in the real files (basic types, interfaces,
+  function parameter/return types first). No bridge/plain-JS prototype.
 - **Cost/limit:** Keep types simple. No advanced generics or type gymnastics.
 
 ### 4.2 Node.js
@@ -287,9 +297,9 @@ my "yes I get it". If I later show a gap, lower the level and tell me why.
   with React.
 - **With it:** One language across the whole stack. Node handles HTTP
   requests, talks to MongoDB, runs business rules and background jobs.
-- **When:** Deadline Core Demo server (`/Users/jaisurya/orqestra-bridge/server`,
-  plain JS Express). I have not learned Node yet — it is on Day 14 of my MERN
-  plan, so teach concepts just-in-time.
+- **When:** M1 Task 1 (`/Users/jaisurya/orqestra/server`, TypeScript +
+  Express). I have not learned Node yet — it is on Day 14 of my MERN plan, so
+  teach concepts just-in-time.
 
 ### 4.3 Express.js
 
@@ -352,9 +362,9 @@ my "yes I get it". If I later show a gap, lower the level and tell me why.
   `ApprovalBadge`) that take props and render from state. When data changes,
   React updates the DOM. Reusable pieces, routing, forms and API-driven views
   become manageable.
-- **When:** Deadline Core Demo Day 1 (`/Users/jaisurya/orqestra-bridge/client`,
-  **plain JS React + Vite**), then React + TypeScript later. Not learned yet —
-  don't assume JSX, hooks or props knowledge.
+- **When:** Deadline Day 1 (`/Users/jaisurya/orqestra/client`, **React +
+  TypeScript + Vite**). Not learned yet — don't assume JSX, hooks or props
+  knowledge.
 
 ### 4.7 Vite
 
@@ -670,12 +680,13 @@ my "yes I get it". If I later show a gap, lower the level and tell me why.
 These are **planned**, not built. Details live in `docs/ARCHITECTURE.md`,
 `docs/DATABASE.md`, `docs/API.md`.
 
-> **Deadline Core Demo simplification (ADR-012):** single-user plain-JS app in
-> `/Users/jaisurya/orqestra-bridge/` — the same request flow and
-> routes → controller → model layering, but **no `organizationId`, no RBAC, no
-> middleware-heavy auth**; minimal login/audit/notifications/metrics only if
-> time allows. `releases` fields planned: `name`/`title`, `version`, `service`,
-> `environment`, `status`, `notes` + timestamps; unique `service + version`.
+> **Deadline simplification (ADR-013):** production TypeScript repo directly
+> in `/Users/jaisurya/orqestra` — same request flow and routes → controller →
+> service → model layering, but **single-user: no `organizationId`, no RBAC, no
+> middleware-heavy auth** during the 3–4 day slice; minimal login/audit/
+> notifications/metrics only if time allows. `releases` fields planned:
+> `name`/`title`, `version`, `service`, `environment`, `status`, `notes` +
+> timestamps; unique `service + version`.
 
 - **Request flow (planned):** React page → `fetch`/HTTP request →
   Express middleware (logging/auth/validation) → route → controller →
@@ -721,7 +732,7 @@ These are **planned**, not built. Details live in `docs/ARCHITECTURE.md`,
 
 ### 7.1 Workspace layout
 
-**A. Current repo — `/Users/jaisurya/orqestra/` (documentation only; no code yet)**
+**A. Repo — `/Users/jaisurya/orqestra/` (BUILD HERE NOW — production TypeScript stack, in VS Code)**
 
 ```text
 /Users/jaisurya/orqestra/
@@ -729,101 +740,72 @@ These are **planned**, not built. Details live in `docs/ARCHITECTURE.md`,
 ├── AI_CONTEXT.md              # product / stack / status / learning summary
 ├── CHATGPT_PROJECT_CONTEXT.md # this file (ChatGPT project context)
 ├── README.md                  # overview + doc index
-├── .gitignore
-├── client/                    # EMPTY (.gitkeep) — future TypeScript React app (after deadline)
-├── server/                    # EMPTY (.gitkeep) — future TypeScript Express app (after deadline)
-├── scripts/                   # EMPTY (.gitkeep)
+├── .gitignore                 # node_modules, .env, dist, etc.
+├── client/                    # React + TypeScript + Vite (starts Day 1)
+│   ├── index.html
+│   ├── package.json
+│   ├── tsconfig.json
+│   ├── vite.config.ts
+│   └── src/
+│       ├── main.tsx           # mounts <App /> into #root
+│       ├── App.tsx            # app shell / routes
+│       ├── api/               # fetch helpers (e.g. releases.ts)
+│       └── components/        # ReleaseList, ReleaseForm, ... (one per feature)
+├── server/                    # Node + TypeScript + Express + Mongoose (starts Task 1)
+│   ├── package.json           # scripts: dev, build, start, typecheck
+│   ├── tsconfig.json
+│   ├── .env.example           # PORT, MONGODB_URI (names only)
+│   ├── .env                   # local values — gitignored, never printed
+│   └── src/
+│       ├── server.ts          # connect DB, then app.listen(PORT)
+│       ├── app.ts             # express() + cors + express.json() + routes + 404 + error middleware
+│       ├── config/
+│       │   └── db.ts          # mongoose.connect(MONGODB_URI)
+│       ├── models/            # Release.ts, Service.ts, ... (per feature)
+│       ├── routes/            # releaseRoutes.ts, ...
+│       ├── controllers/       # releaseController.ts, ...
+│       └── services/          # releaseService.ts, ... (business rules)
 └── docs/
     ├── ARCHITECTURE.md        # preliminary design (planned)
     ├── DATABASE.md            # preliminary collections/models (planned)
     ├── API.md                 # preliminary REST endpoints (planned)
-    ├── DEVELOPMENT_PLAN.md    # full milestone plan + bridge stages
-    ├── DECISIONS.md           # ADR-001..012 (ADR-012 = deadline fast-track)
+    ├── DEVELOPMENT_PLAN.md    # full milestone plan
+    ├── DECISIONS.md           # ADR-001..013 (ADR-013 = build production directly)
     ├── LEARNING_MAP.md        # MERN notes topic map + honest status
     ├── LEARNING_NOTES.md      # evidence-based learning journal
     └── PROGRESS.md            # live status + single next action
 ```
 
-Git is **not initialized yet**, no dependencies are installed here.
+> The Practice Bridge / `/Users/jaisurya/orqestra-bridge/` was dropped
+> (ADR-013). Everything under `client/` and `server/` is created feature by
+> feature inside this repo; only docs exist before Task 1 Step 1. Tests, Docker,
+> CI and E2E stay deferred during the 3–4 day deadline.
 
-**B. Deadline app — `/Users/jaisurya/orqestra-bridge/` (BUILD HERE NOW — plain JS, in VS Code)**
-
-```text
-/Users/jaisurya/orqestra-bridge/
-├── client/                          # React + Vite (plain JSX, no TypeScript)
-│   ├── index.html                   # Vite HTML entry (#root)
-│   ├── package.json                 # scripts: dev, build, preview
-│   ├── vite.config.js
-│   ├── public/                      # static files (if needed)
-│   └── src/
-│       ├── main.jsx                 # mounts <App /> into #root
-│       ├── App.jsx                  # main app shell / state (start here)
-│       ├── index.css
-│       ├── api/
-│       │   └── releases.js          # planned: fetch helpers for /api/v1/releases
-│       ├── components/
-│       │   ├── NavBar.jsx           # planned: tabs/links
-│       │   ├── ReleaseList.jsx      # planned: map + key, empty/loading/error
-│       │   ├── ReleaseForm.jsx      # planned: controlled add-release form
-│       │   ├── ReleaseDetail.jsx    # planned: detail + status/approve/deploy
-│       │   └── ...
-│       └── pages/                   # planned if React Router is added
-└── server/                          # Express + MongoDB/Mongoose (plain JS, no TS)
-    ├── package.json                 # scripts: dev (node --watch), start
-    ├── .env.example                 # PORT, MONGODB_URI (names only)
-    ├── .env                         # local values — gitignored, never printed
-    └── src/
-        ├── server.js                # connect DB, then app.listen(process.env.PORT)
-        ├── app.js                   # express() + cors + express.json() + routes + 404 + error middleware
-        ├── config/
-        │   └── db.js                # mongoose.connect(MONGODB_URI)
-        ├── models/
-        │   ├── Release.js           # schema + validation + unique index
-        │   ├── Service.js           # planned
-        │   ├── Environment.js       # planned
-        │   ├── Approval.js          # planned
-        │   ├── Deployment.js        # planned
-        │   ├── Incident.js          # planned
-        │   └── AuditLog.js          # planned (minimal)
-        ├── routes/
-        │   ├── releaseRoutes.js     # /api/v1/releases
-        │   ├── serviceRoutes.js     # planned /api/v1/services
-        │   ├── environmentRoutes.js # planned /api/v1/environments
-        │   ├── approvalRoutes.js    # planned /api/v1/approvals
-        │   ├── deploymentRoutes.js  # planned /api/v1/deployments
-        │   ├── incidentRoutes.js    # planned /api/v1/incidents
-        │   └── authRoutes.js        # planned (simple login, no orgs/RBAC)
-        └── controllers/
-            ├── releaseController.js # planned
-            └── ...                  # one per feature
-```
-
-> Only the Vite scaffold files exist after Step 1; everything marked "planned"
-> is created during its feature step. No tests, Docker, CI or TypeScript during
-> this 3–4 day build.
-
-### 7.2 Deadline plan — Orqestra Core Demo (single-user, 3–4 days, ADR-012)
+### 7.2 Deadline plan — production-structured core slice (3–4 days, ADR-013)
 
 **Included (feature order):**
-1. **Releases:** create, list, detail, update status, delete; unique
+1. **M1 Task 1:** `server/` TypeScript + Express skeleton with `GET /api/v1/health`, dev script, `typecheck`.
+2. **M2:** MongoDB + Mongoose connection (`config/db.ts`, `.env`), clear startup error.
+3. **Releases:** create, list, detail, update status, delete; unique
    `service + version` → `409`; invalid input → `400`; missing → `404`.
-2. **Services & environments:** collections used by the release form dropdowns.
-3. **Approvals:** QA / production approve or reject, recorded with time + note.
-4. **Deployments:** record a deployment per release/environment; show history.
-5. **Incidents:** create/list, linked to a release/service.
-6. **Simple login + audit log + notifications + metrics dashboard** (minimal):
+4. **Services & environments:** collections used by the release form dropdowns.
+5. **Approvals:** QA / production approve or reject, recorded with time + note.
+6. **Deployments:** record a deployment per release/environment; show history.
+7. **Incidents:** create/list, linked to a release/service.
+8. **Simple login + audit log + notifications + metrics** (minimal):
    email/password/JWT login; recent-action list; event list; counts of
    releases/approvals/deployments/incidents.
-7. **GitHub/Slack integration:** stub/README note only unless extra time.
+9. **GitHub/Slack integration:** stub/README note only unless extra time.
 
 **Out of scope for the deadline:** organizations, RBAC/roles, multi-tenancy,
 background jobs (Redis/BullMQ), Socket.IO real-time, live GitHub/Slack
-integrations, TypeScript, tests, Docker, CI/CD, E2E, hosting/deployment.
+integrations, automated tests, Docker, CI/CD, E2E, hosting/deployment.
 
-**Preliminary endpoints (plain JS, under `/api/v1`):**
+**Preliminary endpoints (under `/api/v1`):**
 
 | Feature | Endpoints |
 | --- | --- |
+| Health | `GET /health` |
 | Releases | `GET /releases`, `POST /releases`, `GET /releases/:id`, `PATCH /releases/:id`, `DELETE /releases/:id` |
 | Services / Environments | `GET/POST /services`, `GET/POST /environments` |
 | Approvals | `POST /approvals`, `POST /approvals/:id/decision`, `GET /releases/:id/approvals` (exact shape fixed when built) |
@@ -836,33 +818,31 @@ integrations, TypeScript, tests, Docker, CI/CD, E2E, hosting/deployment.
 
 | Day | Target | Visible result |
 | --- | --- | --- |
-| Day 1 | Scaffold React JS client; Express + Mongoose connection; Release model; `GET/POST /releases`; Releases list + add form wired with `fetch` | UI lists releases; add form → POST → new row appears; `curl` 200/201 |
+| Day 1 | Task 1 server skeleton + `/api/v1/health`; MongoDB connection; Release model; `GET/POST /releases`; scaffold React TS client; Releases list + add form wired with `fetch` | `curl` health 200; UI lists releases; add form → POST 201 → new row appears |
 | Day 2 | Services & environments; release detail + status update (`PATCH`); approvals (QA/prod approve/reject); 400 and 409 shown in UI | Release lifecycle visible in UI + Network tab |
-| Day 3 | Deployments + history; incidents; minimal simple login / audit log / notifications / metrics dashboard | End-to-end demo of all core modules |
-| Day 4 | Bug fixes, polish (loading/error/empty), README + demo script, honest "not built" list | Demoable Core Demo v1 |
+| Day 3 | Deployments + history; incidents; minimal simple login / audit log / notifications / metrics | End-to-end demo of core modules |
+| Day 4 | Bug fixes, polish (loading/error/empty), README + demo script, honest "not built" list | Demoable core slice v1 |
 
-### 7.3 Long-term plan (AFTER the deadline — do not start now)
+### 7.3 After the deadline (do not start now)
 
-The original milestone plan stays in `docs/DEVELOPMENT_PLAN.md`: Bridge Stage 3
-(TypeScript conversion) → Orqestra M0 Git init → M1 server skeleton +
-`/api/v1/health` + Vitest/Supertest → M2 MongoDB connection → M3 auth +
-organizations (JWT, hashing, org membership) → M4 React TS client → M5–M13
-(RBAC, services/environments, releases/approvals, deployments, incidents,
-audit/notifications/metrics, Redis/BullMQ + Socket.IO, GitHub/Slack
-integrations, Docker/CI/CD/E2E/deploy).
+Tests (Vitest + Supertest) and CI/Docker/E2E deferred by the learner, then the
+remaining Orqestra milestones M3–M13 in `docs/DEVELOPMENT_PLAN.md` (auth +
+organizations, RBAC, full release/approval/deployment/incident workflows,
+Redis/BullMQ + Socket.IO, GitHub/Slack integrations, hardening/deploy).
 
-### 7.4 How a deadline feature is handled
+### 7.4 How a feature/step is handled
 
-For each feature, one feature at a time:
+For each feature/step, one at a time:
 
 1. **Where we are:** one line naming the current feature and step.
 2. **Why + flow:** why this feature/step is needed (without it vs with it) and
-   the data flow (UI → HTTP → Express route → controller → Mongoose → MongoDB).
+   the data flow (UI → HTTP → Express route → controller → service → Mongoose → MongoDB).
 3. **You write/type the core piece first** (e.g. schema + `GET`/`POST` route),
    run it in VS Code, break it, fix it.
 4. **AI supplies the remaining pieces** of that feature (deadline exception,
-   ADR-012) with **line-by-line explanation**; the learner types/runs them and
-   asks "how does this work inside?" whenever needed.
+   ADR-013) with **line-by-line explanation**; the learner types/runs them and
+   asks "how does this work inside?" whenever needed. TypeScript syntax is
+   taught as it appears.
 5. **Visible demo (required):** backend — exact `curl`/request, status code,
    JSON, server log, DB state before/after, and a failure case (`400`/`404`/
    `409`); UI — route, action, visible before → after, and what the Network
@@ -881,40 +861,35 @@ mastery that wasn't demonstrated.
 
 ## 8. Current status and next step
 
-- **Repo state:** `/Users/jaisurya/orqestra/` is **documentation only** — no
-  Git repo, no dependencies, no code. The deadline app in
-  `/Users/jaisurya/orqestra-bridge/` **does not exist yet** (first step is
-  creating it).
-- **Deadline (current):** working **Orqestra Core Demo (single-user)** in
-  **3–4 days** (2026-12-28 onward); tests/CI/Docker/E2E/TypeScript/orgs/RBAC
-  deferred (ADR-012). Plain JS React + Express + MongoDB/Mongoose.
+- **Repo state:** `/Users/jaisurya/orqestra/` has docs + local Git repo on
+  `main`, pushed to `https://github.com/Jaisurya22/orqestra` (repo-only auth as
+  `Jaisurya22`). **No app code or dependencies yet.** Practice bridge dropped
+  (ADR-013).
+- **Current task:** **M1 Task 1 — server skeleton** in
+  `/Users/jaisurya/orqestra/server` with Node + TypeScript + Express:
+  `package.json`, `tsconfig.json`, `.env.example`, `src/app.ts`
+  (`GET /api/v1/health`), `src/server.ts`. Then MongoDB/Mongoose + Releases
+  API/UI, followed by the deadline feature order above.
 - **My learning state (corrected 2026-12-28):** JS Day 5 (closures taught,
   prediction unanswered; `this`/call-apply-bind shown, unverified); verified
   L2 only `.map`, `.filter`, `.find`, `.some`, `filter().reduce()` chaining and
   functions-as-values. **Async JS not yet practised; React not built yet;
   Node/Express/MongoDB tutorials partly typed, partly watched (recognition
-  only); TypeScript new.** Node v26.14.0 installed.
-- **Working rules in force:** one feature at a time; **main work in VS Code
-  only, no warm-ups/drills**; deadline fast-track lets AI supply the remaining
-  code for ONE feature with line-by-line explanation after my attempt; every
-  change needs a visible backend + UI demo (or explicitly note the missing
-  side); never say "it works" without it.
-- **Immediate next action (single step):** create
-  `/Users/jaisurya/orqestra-bridge/`, scaffold the React JS client in `client/`
-  with `npm create vite@latest client -- --template react`, run `npm install`
-  and `npm run dev`, open the folder in VS Code, and report the printed URL and
-  visible page (Vite + React logo page, `count is 0` → `count is 1`).
-- **After that:** Feature 1 — Releases list UI + add form (hardcoded data
-  first), then Feature 1 backend (`Release` model + `GET/POST /api/v1/releases`
-  + MongoDB), then connect with `fetch`.
+  only); TypeScript new.** Node v26.14.0, npm 11.21.3.
+- **Working rules in force:** one step/feature at a time; **main work in VS
+  Code only, no warm-ups/drills**; deadline fast-track lets AI supply the
+  remaining code for ONE feature after my attempt, with line-by-line
+  explanation (including TypeScript syntax); every change needs a visible
+  backend + UI demo (or explicitly note the missing side); never say "it works"
+  without it.
+- **Immediate next action (single step):** in `/Users/jaisurya/orqestra/server`,
+  create `package.json` (`npm init -y`) and install `express` plus dev deps
+  `typescript`, `tsx`, `@types/express`, `@types/node`; report npm output.
+  (Ask-before-adding rule satisfied: these are the planned stack deps.)
 - **Open deadline decisions (decide when each feature starts, record in
   `docs/DECISIONS.md`):** exact `Release` fields (`name`/`title`, `version`,
   `service`, `environment`, `status`, `notes`), whether services/environments
   are collections or fixed lists, whether simple login fits before Day 4.
-- **Long-term preview (not during deadline):** after the Core Demo, convert
-  bridge files to TypeScript (Stage 3) and resume Orqestra M0 → M1 (`server/`
-  in TS + Express + `/api/v1/health` + Vitest/Supertest) → M2–M13 in
-  `docs/DEVELOPMENT_PLAN.md`.
 
 ---
 
@@ -929,12 +904,10 @@ mastery that wasn't demonstrated.
   `https://github.com/Jaisurya22/orqestra` (public, `main`; repo-only auth as
   `Jaisurya22` via local credential helper, global `gh` active account remains
   `jaisurya-cobay`)
-- **Deadline app (build here now):** `/Users/jaisurya/orqestra-bridge/`
-  (`client/` React JS + Vite, `server/` Express JS + MongoDB/Mongoose)
-- **Deadline scope:** Orqestra Core Demo (single-user, plain JS, 3–4 days):
-  Releases → Services & environments → Approvals → Deployments → Incidents →
-  simple login + audit/notifications/metrics minimal → GitHub/Slack stub.
-  No tests/CI/Docker/E2E/TS/orgs/RBAC for now.
+- **Deadline scope:** production-structured core slice (3–4 days, ADR-013):
+  M1 Task 1 → MongoDB → Releases → Services & environments → Approvals →
+  Deployments → Incidents → simple login + audit/notifications/metrics minimal
+  → GitHub/Slack stub. No tests/CI/Docker/E2E/orgs/RBAC for now.
 - **Canonical docs:** `AGENTS.md`, `AI_CONTEXT.md`, `docs/PROGRESS.md`,
   `docs/DEVELOPMENT_PLAN.md`, `docs/ARCHITECTURE.md`, `docs/DATABASE.md`,
   `docs/API.md`, `docs/DECISIONS.md`, `docs/LEARNING_MAP.md`,

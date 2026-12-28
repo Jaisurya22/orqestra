@@ -5,48 +5,43 @@
 > update it at the end. Never claim progress without evidence.
 
 - **Last updated:** 2026-12-28
-- **Current phase:** **Deadline fast-track — 3–4 day Orqestra Core Demo (single-user, plain JS)**
-- **Current position:** Documentation foundation (M0) done. Local Git repo
-  initialized on `main`, and **GitHub repo connected under `Jaisurya22`**:
-  `origin` = `https://Jaisurya22@github.com/Jaisurya22/orqestra.git` (public).
-  Repo-only auth is configured locally so this repo pushes as `Jaisurya22`
-  while the global active `gh` account stays `jaisurya-cobay` for work. The
-  earlier wrong-account repo `jaisurya-cobay/orqestra` was deleted. No Orqestra
-  code, no dependencies yet. Deadline app lives **outside** this repo in
-  `/Users/jaisurya/orqestra-bridge/` (does not exist yet; ADR-012).
-- **Deadline mode (2026-12-28):** learner needs a working Orqestra-style app
-  in **3–4 days**; tests, CI/CD, Docker and E2E are deferred. Learner asked to
-  do **all core features, one feature at a time**, with AI guiding/explaining
-  and providing remaining code after the learner writes/breaks/fixes. Scope
-  frozen as **Orqestra Core Demo (single-user)**: Releases → Services &
-  environments → Approvals → Deployments → Incidents → simple Login / Audit
-  log / Notifications / Metrics → GitHub/Slack best-effort. Organizations/
-  RBAC/multi-tenancy deferred (see `docs/DECISIONS.md` ADR-012). Reassess at
-  end of Day 2; tail features may be cut or simplified honestly.
-- **Next action (single step):** Learner creates `/Users/jaisurya/orqestra-bridge/`
-  and scaffolds the React JS client in `client/` with Vite, runs `npm run dev`,
-  and reports the local URL and what the default page shows.
-- **Learner preference added 2026-12-28:** main work = **build the real
-  releases app in VS Code only**; concepts taught just-in-time inside app
-  code. If a drill is truly required, it's optional and run in an online
-  compiler/other editor, not VS Code.
-- **Learner's confirmed position (2026-12-28, from direct answers):**
-  - **React (plain JS):** has NOT built a React app yet — wants to learn by
-    building, so React practice is part of Stage 1, not assumed knowledge.
-  - **Node/Express/MongoDB tutorials:** typed some parts, watched others →
-    recognition-heavy, not yet a verified skill; Stage 2 rebuilds this by
-    writing a plain-JS API from scratch.
-  - **TypeScript:** new — Stage 3 after plain JS.
-  - **Bridge format chosen:** "mix of both" — generic drills for shaky JS
-    topics (closures, `this`, hoisting, async) **+** an Orqestra-domain
-    (releases) mini-project for React and backend practice.
-- **Working rule added 2026-12-28:** every code change must be demonstrated
+- **Current phase:** **Production build — M1 Task 1 (server skeleton, Node + TypeScript + Express + `/api/v1/health`)**
+- **Current position:** Documentation foundation (M0) done; local Git repo on
+  `main`; **GitHub repo connected under `Jaisurya22`**:
+  `origin` = `https://Jaisurya22@github.com/Jaisurya22/orqestra.git` (public),
+  with repo-only auth (pushes as `Jaisurya22`, global `gh` active account stays
+  `jaisurya-cobay`). Wrong-account repo deleted. **No application code or
+  dependencies yet.**
+- **Decision update (2026-12-28, ADR-013):** learner rejected the separate
+  plain-JS bridge (`/Users/jaisurya/orqestra-bridge/`) and wants the
+  **production Orqestra app built directly in `/Users/jaisurya/orqestra`** with
+  the fixed stack: React + TypeScript + Vite (`client/`), Node + TypeScript +
+  Express (`server/`), MongoDB + Mongoose. No bridge folder.
+- **Deadline (2026-12-28, feature order from ADR-012 kept):** aim for a working
+  production-structured core slice in **3–4 days**; tests, CI/CD, Docker and
+  E2E deferred by learner. Feature order:
+  Releases → Services & environments → Approvals → Deployments → Incidents →
+  simple login + audit/notifications/metrics minimal → GitHub/Slack stub.
+  Organizations/RBAC/multi-tenancy deferred. Reassess at end of Day 2; list
+  honestly what is unfinished.
+- **Next action (single step):** **Task 1 Step 1** — in
+  `/Users/jaisurya/orqestra/server`, create `package.json` and install
+  `express` plus dev deps `typescript`, `@types/express`, `@types/node`; report
+  the npm output.
+- **Learner preference (2026-12-28):** build the real production app in
+  **VS Code only**, one feature/step at a time; no warm-ups or separate drills
+  (if truly needed, optional in an online compiler/editor); concepts taught
+  just-in-time inside real code. AI may supply remaining code for one feature
+  with line-by-line explanation after learner attempts (deadline exception).
+- **Learner's confirmed position (2026-12-28):** React not built yet;
+  Node/Express/MongoDB tutorials partly typed, partly watched (recognition
+  only); TypeScript new; JS async not yet practised. Only L2 evidence:
+  functions-as-values, `.map`, `.filter`, `.find`, `.some`,
+  `filter().reduce()` chaining.
+- **Working rule (2026-12-28):** every code change must be demonstrated
   visibly — backend (request, command, status/response, log/DB state, failure
   case) and UI (route, action, visible before → after, Network tab), or state
   explicitly which side does not exist yet. See `AGENTS.md` §9.
-- **After the deadline:** finish the Core Demo, then TypeScript bridge
-  (Stage 3) and Orqestra Task 1 (server skeleton with health endpoint) per
-  `docs/DEVELOPMENT_PLAN.md` §8.
 
 ---
 
@@ -103,11 +98,9 @@ by the learner's direct answers on 2026-12-28**:
 
 | # | Milestone | Status | Verified outcome |
 | --- | --- | --- | --- |
-| — | **Practice bridge Stage 1 — JS async + shaky topics + React JS build** | 🔄 **In progress** | First exercise not started yet |
-| — | Practice bridge Stage 2 — plain-JS Node/Express + MongoDB CRUD | ⏳ Not started | — |
-| — | Practice bridge Stage 3 — TypeScript bridge | ⏳ Not started | — |
-| M0 | Documentation foundation | ✅ Done | Docs + structure only; plan revised 2026-12-28 |
-| M1 | Repo bootstrap + server skeleton + first test | 🚧 Blocked — after bridge | — |
+| — | ~~Practice bridge Stages 1–3~~ | ❌ Superseded | Dropped per learner — production app built directly (ADR-013) |
+| M0 | Documentation foundation | ✅ Done | Docs + structure only; GitHub connected under Jaisurya22 |
+| M1 | Repo bootstrap + server skeleton + first test | 🔄 **In progress** (Task 1) | Production TS + Express server + `/api/v1/health` |
 | M2 | Database foundation (Atlas + Mongoose connection) | 🚧 Blocked — after M1 | — |
 | M3 | Auth + organizations backend (JWT) | 🚧 Blocked — after M1/M2 | — |
 | M4 | React client foundation + auth screens | 🚧 Blocked — after bridge + M3 | — |

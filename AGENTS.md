@@ -151,6 +151,15 @@ Already recorded (from the MERN repo):
   rule: one feature at a time, explain each part, learner types/runs, and keep
   an honest list of what is simplified or not built (single-user demo, no
   orgs/RBAC, integrations best-effort).
+- **2026-12-28 — "i want to develop the production app":** learner explicitly
+  rejected the separate plain-JS bridge/practice app. Build the **real
+  production Orqestra directly in `/Users/jaisurya/orqestra`** with the fixed
+  TypeScript stack (React TS + Vite `client/`, Node TS + Express `server/`,
+  MongoDB/Mongoose), starting with M1 Task 1. Teach TypeScript/React/Express/
+  MongoDB just-in-time in production files; no `/Users/jaisurya/orqestra-bridge/`
+  folder and no throwaway plain-JS demo. Deadline: aim for a working
+  production-structured core slice in 3–4 days; tests/CI/Docker/E2E deferred
+  by learner; be honest about what is unfinished. (ADR-013)
 
 ---
 

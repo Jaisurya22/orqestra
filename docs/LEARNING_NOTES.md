@@ -92,10 +92,15 @@ directly about the rest:
   which side does not exist yet. Never just "it works". (Recorded 2026-12-28 —
   `AGENTS.md` §9.)
 - **Main work in VS Code; drills elsewhere only if required (2026-12-28):**
-  the real **releases app** is built in VS Code only; concepts are taught
-  just-in-time inside app code. No standalone practice files in the app
+  the real **production Orqestra** is built in VS Code only; concepts are
+  taught just-in-time inside app code. No standalone practice files in the app
   workspace; a tiny concept drill is optional and may be run in an online
   compiler/other editor if truly needed.
+- **Build production app directly, no bridge (2026-12-28, ADR-013):** learner
+  rejected the practice bridge and wants the production Orqestra codebase
+  directly in `/Users/jaisurya/orqestra` with the real stack (React TS + Vite,
+  Node TS + Express, MongoDB/Mongoose). TypeScript is learned just-in-time from
+  the first server file.
 
 ---
 
@@ -177,6 +182,23 @@ directly about the rest:
 - **Next action (exactly one):** scaffold React JS `client/` with Vite, open
   `/Users/jaisurya/orqestra-bridge` in VS Code, run `npm run dev`, report URL
   and visible page.
+  — ✳️ Superseded later same day by ADR-013 (production app directly in
+  `/Users/jaisurya/orqestra`, starting with M1 Task 1 server skeleton).
+
+### 2026-12-28 — Decision: build the production app directly (no bridge)
+
+- **Learner said:** "but i want to develop the production app i said."
+- **Decision (ADR-013):** drop `/Users/jaisurya/orqestra-bridge/` and plain-JS
+  prototype; build real Orqestra in `/Users/jaisurya/orqestra` with the fixed
+  TypeScript stack. Start M1 Task 1 (server skeleton + `/api/v1/health`), then
+  deadline feature order inside production structure. Tests/CI/Docker/E2E
+  deferred; TypeScript/React/Express/Mongo taught just-in-time.
+- **Evidence:** no code written yet (decision turn). **No level changes.**
+- **Still shaky:** TypeScript (new), React, async JS, Node/Express, MongoDB,
+  closures/`this`/hoisting. All unverified.
+- **Next action (exactly one):** Task 1 Step 1 — create `server/package.json`
+  and install `express` + TypeScript dev dependencies (`typescript`,
+  `@types/express`, `@types/node`); report the commands' output.
 
 ### 2026-12-28 — Asked about using ChatGPT to build
 

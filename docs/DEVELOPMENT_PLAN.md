@@ -1,13 +1,15 @@
 # Development Plan — Orqestra
 
-> **Status:** Planning document. Only Milestone 0 (documentation setup) is
-> done. No application code exists yet.
+> **Status:** Planning document. Milestone 0 (documentation setup) is done,
+> GitHub is connected under `Jaisurya22`. No application code exists yet.
 >
-> **⚠️ Current phase: Practice Bridge (Stages 1–3) — Orqestra Task 1 is on
-> hold until the bridge is complete (see §2).** Each task starts only after the
-> learner approves it and `docs/PROGRESS.md` names it as the current task.
+> **⚠️ Current phase: Production build directly in `/Users/jaisurya/orqestra`
+> — M1 Task 1 (server skeleton, Node + TypeScript + Express + `/api/v1/health`)
+> is current (ADR-013). The earlier Practice Bridge was dropped.** Each task
+> starts only after the learner approves it and `docs/PROGRESS.md` names it as
+> the current task.
 
-- **Last updated:** 2026-12-28 (bridge plan adopted)
+- **Last updated:** 2026-12-28 (ADR-013: production app built directly)
 - **Related:** `docs/PROGRESS.md`, `docs/LEARNING_MAP.md`, `AGENTS.md`,
   `docs/ARCHITECTURE.md`
 
@@ -48,33 +50,31 @@
 
 ---
 
-## 2. Current phase — Practice bridge before Orqestra (Stages 1–3)
+## 2. Current phase — Production Orqestra built directly (ADR-013)
 
-> **Do not start Orqestra Task 1 yet.**
+> **Practice Bridge dropped (2026-12-28):** learner explicitly chose to build
+> the **production app directly** in `/Users/jaisurya/orqestra` with the fixed
+> TypeScript stack — no `/Users/jaisurya/orqestra-bridge/` folder, no plain-JS
+> throwaway prototype.
 >
-> Adopted 2026-12-28 after the learner's real position was corrected:
-> **React** has not been built yet (wants to learn by building),
-> **Node/Express/MongoDB** tutorials were partly typed along and partly watched
-> (recognition-heavy, not yet skill), **TypeScript** is new, and **JS async**
-> is not yet practised. The bridge turns recognition into working, debuggable
-> skill in plain JavaScript first — one unfamiliar thing at a time — before
-> TypeScript and the Orqestra repo.
+> **Stack from line one:** React + TypeScript + Vite (`client/`), Node +
+> TypeScript + Express (`server/`), MongoDB + Mongoose. TypeScript, React,
+> async JS, Express and Mongoose are taught **just-in-time** inside the real
+> production files (short why → tiny example → apply in app → visible demo).
+> Main work in **VS Code only**; no warm-ups/drills; optional drills only in an
+> online compiler if truly required.
 >
-> **Bridge format (updated 2026-12-28 — "main work in VS Code; drills
-> elsewhere if required"):** the entire bridge is **building the releases app
-> itself** in VS Code, incrementally (each step adds one working visible
-> piece). Concepts (async, closures, `this`, hoisting, React hooks) are
-> explained **just-in-time** when the app step needs them, then used in the
-> app code immediately. No standalone practice files in the app workspace; if
-> a tiny drill is genuinely required it is optional and run in an online
-> compiler/other editor, not VS Code.
+> **Deadline (3–4 days, feature order from ADR-012):** production-structured
+> core slice — M1 Task 1 (server skeleton + `/api/v1/health`) → MongoDB +
+> Mongoose → Releases API/UI → Services & environments → Approvals →
+> Deployments → Incidents → minimal login/audit/notifications/metrics →
+> GitHub/Slack stub. Tests, CI/CD, Docker, E2E and orgs/RBAC deferred by
+> learner; reassess at end of Day 2 and list honestly what is unfinished.
 >
-> **Where bridge code lives:** outside the Orqestra repo until Stage 4 —
-> `/Users/jaisurya/orqestra-bridge/`, with `client/` (React JS) and later
-> `server/` (Express JS) mirroring Orqestra's shape. The Orqestra repo stays
-> documentation-only until Stage 4 starts.
+> **Steps 1–3 below (old Practice Bridge) are SUPERSEDED — kept for history
+> only. Go directly to §8 Task 1.**
 
-### Stage 1 — Shore up JavaScript async + React JS (3–5 days) 🔄 CURRENT
+### Stage 1 — Shore up JavaScript async + React JS (3–5 days) ❌ SUPERSEDED
 
 **Goal:** the prerequisites both React and Express depend on.
 
@@ -95,7 +95,7 @@
 **Done when:** the releases app lists, adds and loads releases from scratch and
 you can explain each hook/render and the async flow.
 
-### Stage 2 — Backend mini-build in plain JavaScript (4–6 days) ⏳
+### Stage 2 — Backend mini-build in plain JavaScript (4–6 days) ❌ SUPERSEDED
 
 **Goal:** turn "watched tutorial" into working, debuggable knowledge — in JS
 first (releases domain).
@@ -111,7 +111,7 @@ first (releases domain).
 **Done when:** build that CRUD API without following a tutorial and explain
 request → route → controller → model → DB → response.
 
-### Stage 3 — TypeScript bridge (2–3 short sessions) ⏳
+### Stage 3 — TypeScript bridge (2–3 short sessions) ❌ SUPERSEDED (TS learned just-in-time now)
 
 **Goal:** enough TypeScript to read and write the Orqestra codebase.
 
@@ -122,7 +122,7 @@ request → route → controller → model → DB → response.
 
 **Done when:** type an Express handler and a data object without help.
 
-### Stage 4 — Orqestra (only after Stages 1–3) ⏳
+### Stage 4 — Orqestra production build ✅ CURRENT (start at Task 1 in §8)
 
 1. Git init + first commit (docs already ready).
 2. **Task 1:** server skeleton in Node + TypeScript + Express →
@@ -146,11 +146,11 @@ request → route → controller → model → DB → response.
 ### Immediate next step (today)
 
 The 3 diagnostic questions were answered 2026-12-28 (captured in
-`docs/PROGRESS.md` / `docs/LEARNING_NOTES.md`). Learner chose to build the real
-releases app directly. Next action: create `/Users/jaisurya/orqestra-bridge/`
-and scaffold the React JS client in `client/` with Vite, run the dev server,
-and report the local URL + what appears on the page. One next action at a
-time.
+`docs/PROGRESS.md` / `docs/LEARNING_NOTES.md`). Learner chose to build the
+production app directly in `/Users/jaisurya/orqestra` (ADR-013). Next action:
+**M1 Task 1 Step 1** — create `server/package.json` and install `express`,
+`typescript`, `tsx`, `@types/express`, `@types/node`; report npm output.
+One next action at a time.
 
 ---
 
@@ -161,10 +161,10 @@ The 30-day MERN notes live at `/Users/jaisurya/MERN`. Topic details are in
 
 | Orqestra work | Needs these MERN topics first (or learn just-in-time) |
 | --- | --- |
-| Task 1 (server skeleton) | Bridge Stages 1–3: JS async + closures/`this`/hoisting, Node + Express (plain JS), TypeScript basics |
-| M2 (MongoDB connection) | Bridge Stage 2 (MongoDB + Mongoose basics in plain JS) |
+| Task 1 (server skeleton) | JS basics (verified), just-in-time TS basics, Node + Express basics, HTTP, env vars |
+| M2 (MongoDB connection) | MongoDB + Mongoose basics taught just-in-time (Day 20–23) |
 | M3 (auth & orgs) | REST controllers/services (Day 17), auth/security (Day 18), Mongoose models (Day 22–23) |
-| M4 (React client) | Bridge Stage 1 React JS practice build, then React + TS (Days 8–13), plus CORS/env (Day 24) |
+| M4 (React client) | React + TypeScript taught just-in-time (Days 8–13), plus CORS/env (Day 24) |
 | M5–M9 (features) | Arrays/objects methods (Days 3–4), validation, Mongoose relations/aggregation (Day 23), full-stack CRUD (Days 24–27) |
 | M11 (jobs/real-time) | Node async/event loop (Day 7/14), Redis/BullMQ and Socket.IO (project-specific lessons) |
 | M13 (Docker/CI/deploy) | Git/deploy (Day 28), testing/debugging (Day 29), Docker/CI (project-specific lessons) |
@@ -174,14 +174,13 @@ The 30-day MERN notes live at `/Users/jaisurya/MERN`. Topic details are in
 - **JavaScript:** basics covered; `.map/.filter/.find/.some` + chaining
   verified (L2); closures/`this`/hoisting still shaky; **async (promises,
   async/await, fetch) not yet practised** — blocks React API calls and Node.
-- **React:** not yet built; wants to learn by building (Stage 1 React JS
-  practice build).
+- **React:** not yet built; wants to learn by building (React + TypeScript).
 - **Node/Express/MongoDB:** partly typed along with tutorials, partly watched
-  → recognition-heavy, not yet skill (Stage 2 plain-JS build).
-- **TypeScript:** new (Stage 3 after plain JS).
+  → recognition-heavy, not yet skill (taught just-in-time).
+- **TypeScript:** new (taught just-in-time from Task 1).
 
-**Gate before Task 1:** complete Bridge Stages 1–3 (or the equivalent
-demonstrated skill) — see §2.
+**Gate before Task 1:** none — learner approved production-direct build
+(ADR-013); prerequisites are taught just-in-time inside the task.
 
 ---
 
@@ -189,12 +188,12 @@ demonstrated skill) — see §2.
 
 | # | Milestone | Outcome | Learning focus | Status |
 | --- | --- | --- | --- | --- |
-| M0 | Documentation foundation | Docs, rules, context and plan in place | Repo structure, docs-as-contract | ✅ Done (plan revised to bridge-first, 2026-12-28) |
-| — | **Practice bridge Stages 1–3** (§2) | JS async + React JS build → plain-JS Express/Mongo CRUD → TS conversion | JS async, closures/this/hoisting, React, Node/Express, MongoDB, Mongoose, TypeScript | 🔄 **Current phase** |
-| M1 | Repo bootstrap + server skeleton | Git repo, `server/` TS + Express app, `/api/v1/health`, first test | Node, npm, TS basics, HTTP, Express, env vars, Supertest/Vitest | 🚧 Blocked — bridge first |
+| M0 | Documentation foundation | Docs, rules, context and plan in place | Repo structure, docs-as-contract | ✅ Done (GitHub connected as Jaisurya22) |
+| — | ~~Practice bridge Stages 1–3~~ | Dropped — production app built directly | — | ❌ Superseded (ADR-013) |
+| M1 | Repo bootstrap + server skeleton | Git repo, `server/` TS + Express app, `/api/v1/health`, first test | Node, npm, TS basics, HTTP, Express, env vars, Supertest/Vitest | 🔄 **In progress — Task 1** (tests deferred during deadline) |
 | M2 | Database foundation | MongoDB Atlas cluster, Mongoose connection, clear startup errors | MongoDB, collections/documents, connection handling | 🚧 Blocked — after M1 |
 | M3 | Auth + organizations backend | Register/login/me, password hashing, JWT, create/list orgs, membership, auth/org middleware | Hashing, JWT, middleware, validation, error handling, models | 🚧 Blocked — after M1/M2 |
-| M4 | React client foundation + auth screens | Vite React TS app, routing, login/register, protected dashboard shell, API client | React, JSX, props, state, effects, forms, router, fetch, CORS, env | 🚧 Blocked — bridge + M3 first |
+| M4 | React client foundation + auth screens | Vite React TS app, routing, login/register, protected dashboard shell, API client | React, JSX, props, state, effects, forms, router, fetch, CORS, env | ⏳ After M1–M3 |
 | M5 | Members & permissions | Manage members/roles API + UI; permission checks enforced | RBAC, service rules, authorization tests | ⏳ |
 | M6 | Services & environments | CRUD APIs + UI pages for services and environments | REST CRUD, validation, org scoping, indexes | ⏳ |
 | M7 | Releases & approvals | Release lifecycle + QA/production approval workflow (API + UI) | State transitions, business rules, relations, notifications triggers | ⏳ |
@@ -211,15 +210,15 @@ demonstrated skill) — see §2.
 
 | Technology | First introduced | Why not earlier |
 | --- | --- | --- |
-| JavaScript async (`promises`, `async/await`, `fetch`) | Bridge Stage 1 (current) | Blocks React API calls and Node; needed before everything else |
-| React (plain JS) | Bridge Stage 1 (releases practice build) | Learn concepts in plain JS before adding TypeScript at M4 |
-| Node.js + Express (plain JS) | Bridge Stage 2 | Build working backend skill before TypeScript / Orqestra |
-| MongoDB + Mongoose (plain JS) | Bridge Stage 2 | Backend mini-build practice |
-| TypeScript | Bridge Stage 3, then M1 (server) + M4 (client) | Learn one unfamiliar thing at a time; TS is new to the learner |
+| JavaScript async (`promises`, `async/await`, `fetch`) | Just-in-time (M1/Releases fetch) | Taught when the API call/route needs it |
+| React + TypeScript | Deadline Day 1 / M4 | Taught just-in-time when the client starts |
+| Node.js + Express (TypeScript) | M1 Task 1 (now) | Taught just-in-time in real server files |
+| MongoDB + Mongoose | M2 (after Task 1) | Taught just-in-time when connecting the DB |
+| TypeScript | M1 Task 1 (now), then every file | Taught just-in-time; TS is new to the learner |
 | Vitest + Supertest | M1 Task 2 (health test) — grows every milestone | Tests start with Orqestra code |
-| Git + GitHub | Stage 4 (Git init + first commit) | Docs are ready; learner initializes when Orqestra work begins |
+| Git + GitHub | Done 2026-12-28 (docs repo) | Connected as Jaisurya22 with repo-local credentials |
 | JWT + bcrypt | M3 | Only when auth feature begins |
-| React + TypeScript + Vite | M4 (after React JS practice in Stage 1) | Backend foundation first; TypeScript already learned in Stage 3 |
+| React + TypeScript + Vite | Deadline Day 1 | Client scaffolded after/alongside server Task 1 |
 | Playwright | M4 (first UI flow) | Only once a real UI exists |
 | GitHub Actions (CI) | After first push + tests (M1–M4) | Needs tests to run |
 | Redis + BullMQ | M11 | Only when background work is genuinely needed |
@@ -253,10 +252,10 @@ demonstrated skill) — see §2.
 
 ## 7. Detailed Orqestra milestones
 
-> These are plans, not permission to start. **M1–M4 stay blocked until Bridge
-> Stages 1–3 (§2) are complete.** Only the task named in `docs/PROGRESS.md` may
-> be implemented. Tasks inside a milestone may be split further when we get
-> there.
+> These are plans, not permission to start. Only the task named in
+> `docs/PROGRESS.md` may be implemented. Tasks inside a milestone may be split
+> further when we get there. During the 3–4 day deadline, automated tests are
+> deferred by learner and verification uses `curl` + UI demo instead.
 
 ### M0 — Documentation foundation ✅
 
@@ -269,7 +268,7 @@ Delivered in this setup:
   `LEARNING_NOTES.md`, `LEARNING_MAP.md`, `PROGRESS.md`, `DECISIONS.md`
 - No code, no dependencies, no Git repo yet.
 
-### M1 — Repo bootstrap + server skeleton 🚧 (blocked by Bridge Stages 1–3)
+### M1 — Repo bootstrap + server skeleton 🔄 (Task 1 in progress)
 
 **Task 1 — Server skeleton with health endpoint** (spec in §8).
 
@@ -290,8 +289,7 @@ Delivered in this setup:
 
 ### M2 — Database foundation 🚧 (after M1)
 
-> In Bridge Stage 2 the learner already practised Atlas, Compass/`mongosh` and
-> a plain-JS Mongoose CRUD API — M2 now applies that in TypeScript.
+> MongoDB Atlas/Compass/`mongosh` and Mongoose are taught just-in-time in M2.
 
 **Task 5 — Create MongoDB Atlas cluster + Compass connection** (Day 20).
 - Learner creates cluster, DB user, network access, connects with Compass.
@@ -351,31 +349,29 @@ what will be built, and list the tasks.
 
 ---
 
-## 8. First Orqestra development task (Stage 4 — do not start yet)
+## 8. Current development task — M1 Task 1 (production, ADR-013)
 
-> **This is NOT today's task.** Today's work is Bridge Stage 1 (§2). Start
-> Task 1 only after Stages 1–3 are complete and `docs/PROGRESS.md` names it as
-> the current task.
+> **CURRENT TASK.** Production build starts here directly in
+> `/Users/jaisurya/orqestra/server`. Deadline: 3–4 days for a working
+> production-structured core slice; tests/Docker/CI/E2E deferred by learner
+> (Task 2 tests stay documented below but are not built during the deadline).
 
 ### Task 1 — Server skeleton with a health endpoint (M1)
 
-**Status:** 🚧 Blocked — waiting for Bridge Stages 1–3 (JS async + React JS
-practice, plain-JS Node/Express/MongoDB CRUD mini-build, TypeScript bridge).
-No approval needed yet; it starts in Stage 4.
+**Status:** 🔄 **In progress (Step 1: `server/` package + deps).**
 
 **Why:** Every feature later depends on a running Express server with a
 healthy structure, TypeScript checking, a config system and a way to verify it
 works. A health endpoint gives us a tiny, complete end-to-end slice (request →
 Express → JSON response) to learn from before adding databases or auth.
 
-**Concepts expected from the bridge (review only — already learned in Stages
-1–3, one at a time with tiny examples):**
+**Concepts taught just-in-time (one at a time with tiny examples):**
 
 1. What Node.js is and how it runs a `.ts` file (runtime vs browser).
 2. What `package.json` and npm scripts are; how to install a package.
-3. TypeScript basics and what `tsconfig.json` does (Stage 3).
-4. HTTP request/response, methods, status codes (200) (Stage 2).
-5. What Express is: `app`, routes, handlers, `app.listen` (Stage 2).
+3. TypeScript basics and what `tsconfig.json` does.
+4. HTTP request/response, methods, status codes (200).
+5. What Express is: `app`, routes, handlers, `app.listen`.
 6. Environment variables (`.env`, `PORT`) and why secrets are gitignored.
 
 **Scope — create only these files in `server/`:**
