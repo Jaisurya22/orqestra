@@ -6,10 +6,12 @@
 
 - **Last updated:** 2026-12-28
 - **Current phase:** **Deadline fast-track — 3–4 day Orqestra Core Demo (single-user, plain JS)**
-- **Current position:** Documentation foundation (M0) done and **GitHub repo
-  connected**: `origin` = `https://github.com/jaisurya-cobay/orqestra.git`
-  (first commit `5ba6cc8` on `main`). No Orqestra code, no dependencies yet.
-  Deadline app will live **outside** this repo in
+- **Current position:** Documentation foundation (M0) done. Local Git repo
+  initialized on `main` (commits `5ba6cc8`, `316646c`), **remote disconnected**
+  because `gh` was authenticated as the wrong account (`jaisurya-cobay`).
+  Pending: delete the wrong-account repo `jaisurya-cobay/orqestra` and push
+  under the correct personal account (`Jaisurya22`). No Orqestra code, no
+  dependencies yet. Deadline app will live **outside** this repo in
   `/Users/jaisurya/orqestra-bridge/` (does not exist yet; ADR-012).
 - **Deadline mode (2026-12-28):** learner needs a working Orqestra-style app
   in **3–4 days**; tests, CI/CD, Docker and E2E are deferred. Learner asked to
@@ -90,7 +92,7 @@ by the learner's direct answers on 2026-12-28**:
 | `docs/LEARNING_NOTES.md` | ✅ | Learning baseline + journal |
 | `docs/DECISIONS.md` | ✅ | ADRs + open decisions |
 | Git repository initialized | ✅ | `main` branch, local repo in `/Users/jaisurya/orqestra` |
-| GitHub remote connected | ✅ | `origin` → `https://github.com/jaisurya-cobay/orqestra.git` (public) |
+| GitHub remote connected | ⬜ | Wrong account `jaisurya-cobay` used by mistake — repo to be deleted; remote removed; reconnect as `Jaisurya22` |
 | First commit | ✅ | `5ba6cc8` — docs: initialize Orqestra documentation and deadline plan |
 | Approve setup | ✅ | Bridge-first plan adopted 2026-12-28; deadline fast-track ADR-012 |
 
@@ -142,7 +144,7 @@ by the learner's direct answers on 2026-12-28**:
 | Item | Status |
 | --- | --- |
 | Node.js | Installed on machine (v26.14.0 recorded in MERN `MEMORY.md` on 2026-12-08) |
-| Git repo in `/Users/jaisurya/orqestra` | Initialized on `main`, pushed to `github.com/jaisurya-cobay/orqestra` |
+| Git repo in `/Users/jaisurya/orqestra` | Initialized locally on `main`; no remote (wrong-account remote removed; awaiting auth as `Jaisurya22`) |
 | npm dependencies | None installed |
 | `client/package.json`, `server/package.json` | Do not exist |
 | `client/src`, `server/src` | Do not exist |
@@ -271,6 +273,11 @@ database strategy (M2), hosting provider (M13).
   repo `jaisurya-cobay/orqestra`; pushed `main` and set `origin`.
 - **Evidence:** `git remote -v` → `https://github.com/jaisurya-cobay/orqestra.git`;
   `gh repo create ... --push` succeeded.
+- **CORRECTION (same day):** learner said the wrong account was used ("not
+  this account i mean"). `origin` remote removed locally. Remote repo
+  `jaisurya-cobay/orqestra` still exists — deletion needs `delete_repo` scope
+  or manual GitHub settings; then re-authenticate `gh` as `Jaisurya22` and
+  recreate/push `orqestra`.
 - **Docs updated:** `docs/PROGRESS.md`, `AI_CONTEXT.md`, `README.md`.
 - **Level changes:** none. **Next action unchanged:** scaffold the React JS
   client and report the running page.

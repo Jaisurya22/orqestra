@@ -7,11 +7,11 @@ helps software teams plan releases, manage approvals, track deployments across
 QA, staging and production, investigate incidents, and keep an auditable
 history of engineering activity.
 
-> **Current status: documentation only (GitHub connected).** Repo:
-> <https://github.com/jaisurya-cobay/orqestra>. No application code,
-> dependencies, database models, authentication, Docker or Redis configuration
-> exist in this repo yet. Everything under "planned" is a plan, not a built
-> feature. See [`docs/PROGRESS.md`](docs/PROGRESS.md).
+> **Current status: documentation only (local Git repo; GitHub remote
+> pending under correct account).** No application code, dependencies,
+> database models, authentication, Docker or Redis configuration exist in this
+> repo yet. Everything under "planned" is a plan, not a built feature. See
+> [`docs/PROGRESS.md`](docs/PROGRESS.md).
 >
 > **Current deadline work (3–4 days, ADR-012):** single-user Orqestra Core Demo
 > in plain JS at `/Users/jaisurya/orqestra-bridge/` — React JS + Vite client,

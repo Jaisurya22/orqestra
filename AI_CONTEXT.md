@@ -191,9 +191,11 @@ coding is paused until a Practice Bridge (Stages 1–3) is complete:
 - Docs: `ARCHITECTURE.md`, `DATABASE.md`, `API.md`, `DEVELOPMENT_PLAN.md`,
   `LEARNING_NOTES.md`, `LEARNING_MAP.md`, `PROGRESS.md`, `DECISIONS.md`
 
-**Git / GitHub:** repository initialized on `main`, remote `origin` =
-`https://github.com/jaisurya-cobay/orqestra.git` (public), first commit
-`5ba6cc8` pushed 2026-12-28.
+**Git / GitHub:** local repository initialized on `main` (commits `5ba6cc8`,
+`316646c`, docs only). **No remote connected** — the repo accidentally created
+under `jaisurya-cobay/orqestra` is the wrong account and must be deleted; to be
+recreated under the personal account (`Jaisurya22`) after re-authenticating
+`gh`.
 
 **Deliberately not done yet:**
 
